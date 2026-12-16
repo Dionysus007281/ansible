@@ -1,5 +1,15 @@
 - hosts: all
 
+- name: show effective user
+  ansible.builtin.command: id
+  register: whoami
+  changed_when: false
+
+- name: assert we are root
+  ansible.builtin.assert:
+    that:
+      - ansible_effective_user_id == 0
+
   become: yes
   tasks:
     # Upgrade packages
