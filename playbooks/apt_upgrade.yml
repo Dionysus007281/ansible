@@ -7,11 +7,11 @@
         update_cache: yes
         upgrade: yes
         
-    - name: Send ntfy.sh update
-      uri:
-        url: "https://ntfy.lankhorst.org/homelab"
-        method: POST
-        body: "{{ inventory_hostname }} task completed"
+#    - name: Send ntfy.sh update
+#      uri:
+#        url: "https://ntfy.lankhorst.org/homelab"
+#        method: POST
+#        body: "{{ inventory_hostname }} task completed"
 
     # Check if reboot is required
     - name: check if system reboot is required
@@ -20,12 +20,12 @@
         path: /var/run/reboot-required
       register: reboot_required
 
-    - name: Send ntfy.sh update
-      uri:
-        url: "https://ntfy.lankhorst.org/homelab"
-        method: POST
-        body: "{{ inventory_hostname }} needs a reboot!"
-      when: reboot_required.stat.exists
+#    - name: Send ntfy.sh update
+#      uri:
+#        url: "https://ntfy.lankhorst.org/homelab"
+#        method: POST
+#        body: "{{ inventory_hostname }} needs a reboot!"
+#      when: reboot_required.stat.exists
 
     # Send e-mail when reboot is required
 #    - name: Send e-mail when reboot is required
