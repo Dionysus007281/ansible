@@ -2,7 +2,7 @@
 - hosts: all
   become: true
   tasks:
-    - name: upgrade all apt packages
+#    - name: upgrade all apt packages
       apt:
         update_cache: yes
         upgrade: yes
