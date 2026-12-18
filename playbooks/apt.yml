@@ -1,23 +1,9 @@
 - hosts: all
   become: yes
-
-#  tasks:
-#    - name: show effective user
-#      ansible.builtin.command: id
-#      register: whoami
-#      changed_when: false
-
-#   - name: assert we are root
-#      ansible.builtin.assert:
-#        that:
-#          - ansible_effective_user_id == 0
-
+  tasks:
+    # Upgrade packages
     - name: upgrade apt packages
-      ansible.builtin.apt:
+      become: true
+      apt:
         upgrade: yes
         update_cache: yes
-
-    - name: check if system reboot is required
-      ansible.builtin.stat:
-        path: /var/run/reboot-required
-      register: reboot_required
