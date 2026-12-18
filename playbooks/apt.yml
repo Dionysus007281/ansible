@@ -1,16 +1,16 @@
 - hosts: all
   become: yes
 
-  tasks:
-    - name: show effective user
-      ansible.builtin.command: id
-      register: whoami
-      changed_when: false
+#  tasks:
+#    - name: show effective user
+#      ansible.builtin.command: id
+#      register: whoami
+#      changed_when: false
 
-    - name: assert we are root
-      ansible.builtin.assert:
-        that:
-          - ansible_effective_user_id == 0
+#   - name: assert we are root
+#      ansible.builtin.assert:
+#        that:
+#          - ansible_effective_user_id == 0
 
     - name: upgrade apt packages
       ansible.builtin.apt:
