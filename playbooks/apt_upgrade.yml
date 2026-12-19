@@ -15,6 +15,7 @@
       register: reboot_required
 
     - name: Send notifications via pushover.net
+      become: false
       community.general.pushover:
         msg: '{{ inventory_hostname }} needs a reboot'
         app_token: an3kwo5jxkes9mte8t57wynbdpud6x
